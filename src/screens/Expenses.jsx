@@ -78,7 +78,7 @@ function AddExpenseSheet({ open, onClose, onSave }) {
               <button
                 key={c}
                 onClick={() => set('category', c)}
-                className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-colors ${
+                className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-colors ₦{
                   form.category === c ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600'
                 }`}
               >
@@ -100,7 +100,7 @@ function AddExpenseSheet({ open, onClose, onSave }) {
         <button
           onClick={handleSave}
           className={`w-full py-3.5 rounded-2xl text-sm font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2
-            ${saved ? 'bg-emerald-500 text-white' : 'bg-indigo-600 text-white'}`}
+            ₦{saved ? 'bg-emerald-500 text-white' : 'bg-indigo-600 text-white'}`}
         >
           {saved ? <><CheckCircle2 size={17} /> Saved!</> : 'Save Expense'}
         </button>
@@ -116,9 +116,9 @@ function StatCard({ label, value, sub, subColor = 'text-gray-400', iconBg, IconE
       <div>
         <p className="text-xs text-gray-400 mb-1">{label}</p>
         <p className="text-xl font-bold text-gray-900 leading-tight">{value}</p>
-        <p className={`text-xs font-medium mt-1 ${subColor}`}>{sub}</p>
+        <p className={`text-xs font-medium mt-1 ₦{subColor}`}>{sub}</p>
       </div>
-      <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${iconBg}`}>
+      <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ₦{iconBg}`}>
         <IconEl />
       </div>
     </div>
@@ -139,7 +139,7 @@ function TxRow({ item }) {
       </div>
       <div className="text-right shrink-0 flex flex-col items-end gap-1">
         <p className="text-[11px] text-gray-400">{item.date}</p>
-        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 ${item.categoryColor}`}>
+        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 ₦{item.categoryColor}`}>
           <span className="text-[8px]">✦</span>{item.category}
         </span>
       </div>
@@ -220,7 +220,7 @@ export default function Expenses() {
               key={c}
               onClick={() => setActiveCat(c)}
               className={`text-xs font-semibold px-3 py-2 rounded-xl shrink-0 whitespace-nowrap transition-colors border
-                ${activeCat === c ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white border-gray-200 text-gray-600'}`}
+                ₦{activeCat === c ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white border-gray-200 text-gray-600'}`}
             >
               {c}
             </button>
@@ -232,7 +232,7 @@ export default function Expenses() {
 
         {/* Stat Cards */}
         <div className="space-y-3 mb-5">
-          <StatCard label="Total Expenses" value="$12,450.80" sub="↗ 12% vs last month" subColor="text-red-500"
+          <StatCard label="Total Expenses" value="₦12,450.80" sub="↗ 12% vs last month" subColor="text-red-500"
             iconBg="bg-indigo-50" IconEl={() => <Cpu size={17} className="text-indigo-500" />} />
           <StatCard label="Top Category" value="Inventory" sub="42% of total spend"
             iconBg="bg-blue-50" IconEl={() => <Package size={17} className="text-blue-500" />} />

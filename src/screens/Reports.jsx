@@ -31,7 +31,7 @@ function LineChart({ range }) {
             <stop offset="100%" stopColor="#4F46E5" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path d={`${d.rev} L 320,160 L 0,160 Z`} fill="url(#revGrad)" />
+        <path d={`₦{d.rev} L 320,160 L 0,160 Z`} fill="url(#revGrad)" />
         <path d={d.exp} fill="none" stroke="#D1D5DB" strokeWidth="2" strokeLinecap="round" />
         <motion.path
           key={range}
@@ -79,7 +79,7 @@ function ExportSheet({ open, onClose }) {
               key={fmt}
               onClick={() => setSelected(fmt)}
               className={`py-3 rounded-2xl text-sm font-bold border-2 transition-all
-                ${selected === fmt ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-gray-100 bg-gray-50 text-gray-600'}`}
+                ₦{selected === fmt ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-gray-100 bg-gray-50 text-gray-600'}`}
             >
               {fmt}
             </button>
@@ -98,9 +98,9 @@ function ExportSheet({ open, onClose }) {
         <button
           onClick={handleExport}
           className={`w-full py-3.5 rounded-2xl text-sm font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2
-            ${done ? 'bg-emerald-500 text-white' : 'bg-indigo-600 text-white'}`}
+            ₦{done ? 'bg-emerald-500 text-white' : 'bg-indigo-600 text-white'}`}
         >
-          {done ? <><Check size={17} /> Export Ready!</> : exporting ? 'Preparing…' : `Export as ${selected}`}
+          {done ? <><Check size={17} /> Export Ready!</> : exporting ? 'Preparing…' : `Export as ₦{selected}`}
         </button>
       </div>
     </BottomSheet>
@@ -133,7 +133,7 @@ export default function Reports() {
               <p className="text-xs text-gray-400 font-medium">Net Profit</p>
               <TrendingUp size={18} className="text-indigo-500" />
             </div>
-            <p className="text-2xl font-bold text-gray-900">$12,450.00</p>
+            <p className="text-2xl font-bold text-gray-900">₦12,450.00</p>
             <p className="text-xs font-semibold text-indigo-500 mt-1.5">+14% vs last month</p>
           </div>
           <div className="bg-white rounded-2xl px-4 py-4 border border-gray-100 shadow-sm">
@@ -141,7 +141,7 @@ export default function Reports() {
               <p className="text-xs text-gray-400 font-medium">Avg. Daily Spend</p>
               <Wallet size={18} className="text-gray-400" />
             </div>
-            <p className="text-2xl font-bold text-gray-900">$415.20</p>
+            <p className="text-2xl font-bold text-gray-900">₦415.20</p>
             <p className="text-xs font-semibold text-red-500 mt-1.5">-2.4% vs last month</p>
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function Reports() {
                 key={r}
                 onClick={() => setRange(r)}
                 className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all
-                  ${range === r ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-400'}`}
+                  ₦{range === r ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-400'}`}
               >
                 {r}
               </button>

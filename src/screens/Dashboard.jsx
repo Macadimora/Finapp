@@ -34,7 +34,7 @@ function ProfitChart() {
             initial={{ scaleY: 0, originY: 1 }}
             animate={{ scaleY: 1 }}
             transition={{ duration: 0.5, delay: i * 0.06, ease: 'easeOut' }}
-            style={{ transformOrigin: `${x + 11}px 66px` }}
+            style={{ transformOrigin: `₦{x + 11}px 66px` }}
           />
         )
       })}
@@ -105,7 +105,7 @@ export default function Dashboard() {
             <span className="text-xs font-semibold text-emerald-500">+12% vs last month</span>
           </div>
           <p className="text-[10px] font-semibold tracking-widest text-gray-400 uppercase mb-1">Total Stock Value</p>
-          <p className="text-2xl font-bold text-gray-900">$142,850.00</p>
+          <p className="text-2xl font-bold text-gray-900">₦142,850.00</p>
         </button>
 
         {/* Monthly Expenses */}
@@ -120,7 +120,7 @@ export default function Dashboard() {
             <span className="text-[10px] font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-full">+4% vs last month</span>
           </div>
           <p className="text-[10px] font-semibold tracking-widest text-gray-400 uppercase mb-1">Monthly Expenses</p>
-          <p className="text-2xl font-bold text-gray-900">$12,430.50</p>
+          <p className="text-2xl font-bold text-gray-900">₦12,430.50</p>
         </button>
 
         {/* Profit/Loss Chart */}
@@ -133,7 +133,7 @@ export default function Dashboard() {
           </div>
           <ProfitChart />
           <div className="flex items-center justify-between mt-3">
-            <span className="text-base font-bold text-gray-900">+$8,240.00</span>
+            <span className="text-base font-bold text-gray-900">+₦8,240.00</span>
             <button
               onClick={() => navigate('/reports')}
               className="text-xs font-semibold text-indigo-600 active:opacity-70"
@@ -162,7 +162,7 @@ export default function Dashboard() {
               <p className="text-sm font-semibold text-gray-900 truncate">Whole Foods Market</p>
               <p className="text-xs text-gray-400">Inventory Restock · 2 hours ago</p>
             </div>
-            <span className="text-sm font-bold text-red-500 shrink-0">-$1,240.00</span>
+            <span className="text-sm font-bold text-red-500 shrink-0">-₦1,240.00</span>
           </div>
           <div className="flex items-center gap-3 py-2.5">
             <div className="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center shrink-0">
@@ -172,7 +172,7 @@ export default function Dashboard() {
               <p className="text-sm font-semibold text-gray-900 truncate">Client: Sarah Jenkins</p>
               <p className="text-xs text-gray-400">Invoice #8842 · 5 hours ago</p>
             </div>
-            <span className="text-sm font-bold text-emerald-500 shrink-0">+$3,500.00</span>
+            <span className="text-sm font-bold text-emerald-500 shrink-0">+₦3,500.00</span>
           </div>
         </div>
 

@@ -95,7 +95,7 @@ function ProductSheet({ open, onClose, onSave, editing = null }) {
         </div>
         <button onClick={handleSave}
           className={`w-full py-3.5 rounded-2xl text-sm font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2
-            ${saved ? 'bg-emerald-500 text-white' : 'bg-indigo-600 text-white'}`}>
+            ₦{saved ? 'bg-emerald-500 text-white' : 'bg-indigo-600 text-white'}`}>
           {saved ? <><CheckCircle2 size={17} /> Saved!</> : (editing ? 'Update Product' : 'Add Product')}
         </button>
       </div>
@@ -135,7 +135,7 @@ function ProductCard({ item, onMenu }) {
       transition={{ duration: 0.2 }}
     >
       <div className="flex items-start gap-3 mb-3">
-        <div className={`w-14 h-14 rounded-xl flex items-center justify-center shrink-0 ${item.iconBg}`}>
+        <div className={`w-14 h-14 rounded-xl flex items-center justify-center shrink-0 ₦{item.iconBg}`}>
           <Icon size={24} className={item.iconColor} />
         </div>
         <div className="flex-1 min-w-0">
@@ -145,11 +145,11 @@ function ProductCard({ item, onMenu }) {
       </div>
       <div className="mb-2">
         <p className="text-[10px] text-gray-400 uppercase tracking-wide font-medium">Unit Price</p>
-        <p className="text-base font-bold text-gray-900">${Number(item.price).toFixed(2)}</p>
+        <p className="text-base font-bold text-gray-900">₦{Number(item.price).toFixed(2)}</p>
       </div>
       <div className="mb-3">
         <p className="text-[10px] text-gray-400 uppercase tracking-wide font-medium">Stock Level</p>
-        <p className={`text-base font-bold ${item.stock === 0 ? 'text-red-500' : item.stock < 20 ? 'text-red-500' : 'text-gray-900'}`}>
+        <p className={`text-base font-bold ₦{item.stock === 0 ? 'text-red-500' : item.stock < 20 ? 'text-red-500' : 'text-gray-900'}`}>
           {item.stock} units
         </p>
       </div>
@@ -290,7 +290,7 @@ export default function Inventory() {
                 {Array.from({ length: Math.min(totalPages, 3) }, (_, i) => i + 1).map(n => (
                   <button key={n} onClick={() => setPage(n)}
                     className={`w-7 h-7 rounded-lg text-xs font-bold transition-colors active:scale-90
-                      ${page === n ? 'bg-indigo-600 text-white' : 'border border-gray-200 text-gray-500'}`}>
+                      ₦{page === n ? 'bg-indigo-600 text-white' : 'border border-gray-200 text-gray-500'}`}>
                     {n}
                   </button>
                 ))}

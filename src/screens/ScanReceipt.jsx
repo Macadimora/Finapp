@@ -21,7 +21,7 @@ function ProgressBar({ target = 84 }) {
       <motion.div
         className="h-full bg-indigo-600 rounded-full"
         initial={{ width: 0 }}
-        animate={{ width: `${width}%` }}
+        animate={{ width: `₦{width}%` }}
         transition={{ duration: 1.4, ease: 'easeOut' }}
       />
     </div>
@@ -40,7 +40,7 @@ function ScanFrame({ active }) {
           'bottom-0 left-0 border-b-2 border-l-2 rounded-bl-lg',
           'bottom-0 right-0 border-b-2 border-r-2 rounded-br-lg',
         ].map((cls, i) => (
-          <div key={i} className={`absolute w-6 h-6 border-white ${cls}`} />
+          <div key={i} className={`absolute w-6 h-6 border-white ₦{cls}`} />
         ))}
 
         {/* scanning laser line */}
@@ -134,7 +134,7 @@ function ResultSheet({ onConfirm, onEdit }) {
                 <DollarSign size={12} />
                 <span className="text-[10px] font-medium text-gray-400">Total</span>
               </div>
-              <p className="text-sm font-bold text-indigo-600">$42.85</p>
+              <p className="text-sm font-bold text-indigo-600">₦42.85</p>
             </div>
           </div>
         </div>
@@ -359,7 +359,7 @@ export default function ScanReceipt() {
           className="w-16 h-16 rounded-full border-[3px] border-white flex items-center justify-center active:scale-90 transition-transform disabled:opacity-50"
         >
           <div className={`rounded-full flex items-center justify-center transition-all duration-200
-            ${uiState === STATES.RESULT ? 'w-10 h-10 bg-indigo-500' : 'w-11 h-11 bg-white'}`}>
+            ₦{uiState === STATES.RESULT ? 'w-10 h-10 bg-indigo-500' : 'w-11 h-11 bg-white'}`}>
             {uiState === STATES.RESULT
               ? <ScanLine size={18} className="text-white" />
               : <Camera size={20} className="text-black" />
